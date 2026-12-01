@@ -1,0 +1,5 @@
+jsSID 0.9.1 by Mihaly Horvath (Hermit), 2016
+http://hermit.sidrip.com
+Source: vendored from the jsSID 0.9.1 distribution (also mirrored at github.com/jambonbill/jsSID).
+
+License: WTFPL — do what you want with this code. Please keep the author's name/credits.

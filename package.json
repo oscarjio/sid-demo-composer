@@ -1,0 +1,20 @@
+{
+  "name": "sid-demo-composer",
+  "version": "1.0.0",
+  "description": "C64 SID Demo Composer — compose original SID tunes via Claude and play them with a real SID emulator",
+  "main": "main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "smoke": "node scripts/smoke-test.js",
+    "shortcut": "node scripts/create-shortcut.js"
+  },
+  "keywords": ["c64", "sid", "electron", "demoscene", "music"],
+  "author": "Oscar Niklasson",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1"
+  }
+}

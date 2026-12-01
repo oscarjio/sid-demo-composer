@@ -1,0 +1,11 @@
+﻿Read C:\Users\OscarNiklasson\sidgen\BRIEF.md for context only. Do NOT implement the whole app in this turn.
+
+TASK 1 ONLY — stop when this is done. Do not start later tasks. Keep your reply short. Write files with the Write tool, one at a time.
+
+Create only:
+1) package.json for the Electron app "SID Demo Composer", name sidgen, with dependencies electron (pin a current stable), and scripts: "start" = electron ., "smoke" = node scripts/smoke-test.js, "shortcut" = node scripts/create-shortcut.js. No other deps yet unless clearly needed later (you may leave a comment in BUILD_STATUS).
+2) A placeholder scripts/smoke-test.js that just console.log('smoke placeholder') and exits 0.
+3) A placeholder scripts/create-shortcut.js that just console.log('shortcut placeholder') and exits 0.
+4) Update BUILD_STATUS.md to say Task 1 complete (do NOT write DONE).
+
+Do not write renderer, lib, vendor, or other source files now. Do not npm install yet. Do not git commit yet. After the four items exist, stop.

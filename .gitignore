@@ -1,0 +1,4 @@
+﻿node_modules/
+*.log
+_tmp_shortcut.ps1
+.DS_Store

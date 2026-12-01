@@ -1,0 +1,21 @@
+You are Agent B for SID Demo Composer at C:\Users\OscarNiklasson\sidgen.
+
+Read INTERFACES.md and BRIEF.md. Implement ONLY the renderer UI.
+
+OWNED PATHS: renderer/** only.
+Do NOT modify lib/**, vendor/**, main/**, scripts/**, package.json, INTERFACES.md, or BRIEF.md.
+
+Create renderer/index.html, renderer/styles.css, renderer/app.js (plus worklet/ or a font if needed, OFL/SIL only).
+
+Follow INTERFACES.md section "Agent B" exactly:
+- C64 look: palette #0010a0 / #4488ff / #a0c8ff / #ffffff, PETSCII-like or pixel font, raster bars, sine scroller with title + style + "ORIGINAL TUNE — NOT A RIP"
+- Title SID DEMO COMPOSER
+- Prompt box, style presets (triad-intro, fairlight-crack, core-demo, hubbard, galway, hulsbeck, demoscene) with Swedish/English labels as specified
+- Tempo control, buttons Generera / Spela / Stoppa / Exportera .sid / Exportera WAV, status line
+- 3 oscilloscopes, scrolling tracker view, ADSR/gate/waveform meters
+- Load ../lib/sid/index.js via script tag; if missing, show status error, do not crash
+- Use only window.sidgen.* for IPC (compose, getDemoSong, exportSid, exportWav)
+- On load getDemoSong and build UI; autoplay only after successful Generate (not on first load)
+- Playback via AudioContext + session.renderSamples, 44100 Hz
+
+Write files incrementally but DO NOT STOP after the first file — finish the whole UI. Append "## Agent B" to BUILD_STATUS.md (no DONE). Start writing immediately; no long plan.

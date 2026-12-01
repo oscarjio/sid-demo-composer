@@ -1,0 +1,27 @@
+You are Agent A for SID Demo Composer at C:\Users\OscarNiklasson\sidgen.
+
+Read INTERFACES.md and BRIEF.md. Implement ONLY the SID engine.
+
+OWNED PATHS (write only these): lib/sid/** and vendor/** 
+Do NOT modify renderer/**, main/**, scripts/**, package.json, lib/song-schema.js, lib/demo-song.json, INTERFACES.md, or BRIEF.md.
+
+Deliverable — implement the full API in INTERFACES.md section "Agent A":
+- lib/sid/index.js exporting SidEngine (CommonJS) AND setting window.SidEngine when a window exists
+- createSession, tickFrame, renderSamples, getState, getVoiceWaveforms, play/stop/reset/setTempo
+- SidEngine.buildPsid(song) -> Buffer, magic PSID
+- SidEngine.renderWav(song, seconds, sampleRate) -> Buffer, works in Node without AudioContext, not silent
+
+Real SID-style chip: 3 voices, tri/saw/pulse/noise (+ combos), ADSR, PWM, hard restart, 50Hz arpeggio, vibrato, analog-ish filter. Tracker player reads song JSON (see schema / demo-song.json).
+
+vendor/jsSID.js (Hermit 0.9.1, WTFPL) is already in vendor/. You may wrap/extract it, or implement your own chip+player if that is faster for Node WAV. Keep LICENSE-jsSID.txt.
+
+Write files incrementally, one file at a time, but DO NOT STOP after the first file. Keep going until the API is complete and a quick Node snippet can:
+  const song = require('../demo-song.json');
+  const { repair, validate } = require('../song-schema');
+  const SidEngine = require('../sid');
+  const wav = SidEngine.renderWav(repair(song), 2);
+  // wav is a non-silent WAV
+  const sid = SidEngine.buildPsid(repair(song));
+  // sid[0..3] == 'PSID'
+
+If a file already exists and is complete, skip it. Append a section "## Agent A" to BUILD_STATUS.md (do not write DONE). Stay well under 32000 output tokens per turn by writing incrementally. Start writing files immediately; no long plan.

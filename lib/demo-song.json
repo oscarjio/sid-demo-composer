@@ -1,0 +1,2070 @@
+{
+  "title": "Azure Crack",
+  "author": "SID Demo Composer",
+  "style": "triad-intro",
+  "tempoBpm": 136,
+  "speed": 2,
+  "restart": 0,
+  "filter": {
+    "mode": "lowpass",
+    "resonance": 10,
+    "cutoff": 480
+  },
+  "instruments": [
+    {
+      "id": 1,
+      "name": "bass",
+      "waveform": "saw",
+      "ad": 0,
+      "sr": 200,
+      "pulseWidth": 2048,
+      "pwm": null,
+      "vibrato": null,
+      "hardRestart": true,
+      "filter": true,
+      "arpeggio": null
+    },
+    {
+      "id": 2,
+      "name": "arp",
+      "waveform": "pulse",
+      "ad": 1,
+      "sr": 167,
+      "pulseWidth": 1024,
+      "pwm": {
+        "depth": 200,
+        "speed": 3
+      },
+      "vibrato": null,
+      "hardRestart": true,
+      "filter": true,
+      "arpeggio": [
+        0,
+        3,
+        7
+      ]
+    },
+    {
+      "id": 3,
+      "name": "lead",
+      "waveform": "tri",
+      "ad": 18,
+      "sr": 200,
+      "pulseWidth": 2048,
+      "pwm": null,
+      "vibrato": {
+        "depth": 80,
+        "speed": 4
+      },
+      "hardRestart": true,
+      "filter": false,
+      "arpeggio": null
+    },
+    {
+      "id": 4,
+      "name": "kick",
+      "waveform": "noise",
+      "ad": 0,
+      "sr": 96,
+      "pulseWidth": 2048,
+      "pwm": null,
+      "vibrato": null,
+      "hardRestart": true,
+      "filter": true,
+      "arpeggio": null
+    },
+    {
+      "id": 5,
+      "name": "snare",
+      "waveform": "noise",
+      "ad": 0,
+      "sr": 128,
+      "pulseWidth": 2048,
+      "pwm": null,
+      "vibrato": null,
+      "hardRestart": true,
+      "filter": false,
+      "arpeggio": null
+    }
+  ],
+  "patterns": [
+    {
+      "id": 0,
+      "rows": 32,
+      "tracks": [
+        [
+          {
+            "note": "A-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-2",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-2",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "F-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "F-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "F-2",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "F-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "E-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "E-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "E-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          }
+        ],
+        [
+          {
+            "note": "A-3",
+            "ins": 2,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-3",
+            "ins": 2,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "F-3",
+            "ins": 2,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "E-3",
+            "ins": 2,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          }
+        ],
+        [
+          {
+            "note": "A-3",
+            "ins": 4,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-3",
+            "ins": 4,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-3",
+            "ins": 4,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-3",
+            "ins": 4,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          }
+        ]
+      ]
+    },
+    {
+      "id": 1,
+      "rows": 32,
+      "tracks": [
+        [
+          {
+            "note": "A-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-2",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-2",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "F-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "F-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "F-2",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "F-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "E-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "E-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "E-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          }
+        ],
+        [
+          {
+            "note": "A-3",
+            "ins": 2,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-3",
+            "ins": 2,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "F-3",
+            "ins": 2,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "E-3",
+            "ins": 2,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          }
+        ],
+        [
+          {
+            "note": "A-4",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-5",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "E-5",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-5",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "B-4",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "D-5",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "B-4",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-4",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-5",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-4",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-4",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "E-4",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-4",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "E-4",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          }
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "rows": 32,
+      "tracks": [
+        [
+          {
+            "note": "A-1",
+            "ins": 1,
+            "cmd": "F18"
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-2",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-1",
+            "ins": 1,
+            "cmd": "F28"
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "D-2",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "E-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          }
+        ],
+        [
+          {
+            "note": "A-3",
+            "ins": 2,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-4",
+            "ins": 2,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-3",
+            "ins": 2,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "B-3",
+            "ins": 2,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          }
+        ],
+        [
+          {
+            "note": "E-5",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "===",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "D-5",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-5",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "B-4",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "===",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-4",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-4",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          }
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "rows": 32,
+      "tracks": [
+        [
+          {
+            "note": "A-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-2",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "E-2",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-2",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "D-2",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "F-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "F-2",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "F-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-2",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "E-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "E-2",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "B-1",
+            "ins": 1,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          }
+        ],
+        [
+          {
+            "note": "A-4",
+            "ins": 2,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-4",
+            "ins": 2,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "F-4",
+            "ins": 2,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "E-4",
+            "ins": 2,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-4",
+            "ins": 5,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          }
+        ],
+        [
+          {
+            "note": "A-5",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "G-5",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "E-5",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-5",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "B-5",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "C-6",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "B-5",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "A-5",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "E-5",
+            "ins": 3,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          },
+          {
+            "note": "---",
+            "ins": null,
+            "cmd": null
+          }
+        ]
+      ]
+    }
+  ],
+  "order": [
+    0,
+    1,
+    0,
+    2,
+    1,
+    3,
+    1,
+    3
+  ]
+}

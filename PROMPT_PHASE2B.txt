@@ -1,0 +1,7 @@
+﻿Continue in C:\Users\OscarNiklasson\sidgen. Folders lib/ and scripts/ already exist. smoke-test.js and create-shortcut.js already exist as placeholders. package.json already exists.
+
+Write TWO files, both of them, before you stop:
+1) lib/song-schema.js — JSON schema matching BRIEF.md (title, author, style, tempoBpm, speed, restart, filter, instruments with waveform/ad/sr/pulseWidth/pwm/vibrato/hardRestart/filter/arpeggio, patterns with id/rows/tracks of {note,ins,cmd}, order). Export functions validate(song) and repair(song). validate returns {ok, errors}. repair fills missing fields, clamps ADSR 0-255, ensures 3 tracks, non-empty patterns.
+2) lib/demo-song.json — ORIGINAL short Triad-intro style loop: bass + 50Hz-style arpeggio + lead + noise drums, at least 4 order positions, 64-row or 32-row patterns, tempoBpm 136, style "triad-intro". Must pass validate(). Do not copy copyrighted melodies.
+
+Then update BUILD_STATUS.md to "Task 1-2 complete" (no DONE). Stop only after both lib files exist on disk. Write one file at a time. Keep text replies short.

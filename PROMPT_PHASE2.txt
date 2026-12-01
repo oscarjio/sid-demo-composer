@@ -1,0 +1,12 @@
+﻿Continue the SID Demo Composer project in C:\Users\OscarNiklasson\sidgen. package.json already exists. Read BRIEF.md for the song JSON schema. Do NOT implement the whole app.
+
+TASK 2 ONLY — stop when done. Write files one at a time with the Write tool. Keep replies short. Stay well under 32000 output tokens.
+
+Create only:
+1) scripts/smoke-test.js — for now just: console.log("smoke placeholder"); process.exit(0);
+2) scripts/create-shortcut.js — for now just: console.log("shortcut placeholder"); process.exit(0);
+3) lib/song-schema.js — exact JSON schema from BRIEF.md, plus validate(song) and repair(song) helpers (export them). repair should fill missing fields, clamp ADSR, fix empty patterns.
+4) lib/demo-song.json — an ORIGINAL short loop in Triad-intro style (bass + arpeggio + lead + some drums). At least 4 order positions, tempo 120-150, valid against the schema. Do not copy any copyrighted SID melody.
+5) Update BUILD_STATUS.md to say Task 1-2 complete (do NOT write DONE).
+
+Do not write main.js, renderer, sid-file, vendor, or other files now. Do not npm install. Do not git commit. After the five items exist, stop.

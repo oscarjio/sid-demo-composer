@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>SID Demo Composer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Full-screen animated raster bars behind everything -->
+  <canvas id="raster-canvas"></canvas>
+
+  <div id="app">
+
+    <!-- ══ HEADER ═══════════════════════════════════════════════════════ -->
+    <header id="app-header">
+      <div id="app-title">SID DEMO COMPOSER</div>
+      <div id="scroller-wrap">
+        <canvas id="scroller-canvas" height="56"></canvas>
+      </div>
+    </header>
+
+    <!-- ══ MAIN LAYOUT (3 columns) ══════════════════════════════════════ -->
+    <div id="main-layout">
+
+      <!-- LEFT: Controls -->
+      <div id="controls-panel" class="panel">
+        <div class="panel-label">★ KOMPOSITION ★</div>
+
+        <div class="field-group">
+          <label class="field-label">PROMPT</label>
+          <textarea id="prompt-input"
+            placeholder="mörk Rob Hubbard-aktig låt, 140 bpm"
+            rows="3"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">STIL</label>
+          <div id="style-grid">
+            <button class="style-btn selected" data-style="triad-intro">TRIAD</button>
+            <button class="style-btn" data-style="fairlight-crack">FAIRLIGHT</button>
+            <button class="style-btn" data-style="core-demo">CORE</button>
+            <button class="style-btn" data-style="hubbard">HUBBARD</button>
+            <button class="style-btn" data-style="galway">GALWAY</button>
+            <button class="style-btn" data-style="hulsbeck">HÜLSBECK</button>
+            <button class="style-btn span2" data-style="demoscene">DEMOSCENE</button>
+          </div>
+        </div>
+
+        <div class="field-group field-row">
+          <label class="field-label" for="tempo-input">BPM</label>
+          <input type="number" id="tempo-input" min="80" max="200" value="136">
+        </div>
+
+        <div id="action-buttons">
+          <button id="btn-generate" class="btn btn-generate">▶ GENERERA</button>
+          <div class="btn-row">
+            <button id="btn-play"  class="btn btn-play">SPELA</button>
+            <button id="btn-stop"  class="btn btn-stop">STOPPA</button>
+          </div>
+          <div class="btn-row">
+            <button id="btn-export-sid" class="btn btn-export">EXP .SID</button>
+            <button id="btn-export-wav" class="btn btn-export">EXP WAV</button>
+          </div>
+        </div>
+
+        <div id="status-bar">
+          <span id="status-dot" class="dot-idle">●</span>
+          <span id="status-text">IDLE</span>
+        </div>
+
+        <div id="song-info-box">
+          <div id="song-title-disp" class="info-line">AZURE CRACK</div>
+          <div id="song-style-disp" class="info-line dim">TRIAD-INTRO</div>
+          <div id="song-bpm-disp"   class="info-line dim">136 BPM</div>
+        </div>
+      </div>
+
+      <!-- CENTRE: Oscilloscopes + Voice meters + Filter -->
+      <div id="visual-panel" class="panel">
+        <div class="panel-label">★ OSCILLOSKOP ★</div>
+        <div id="oscilloscopes">
+          <div class="osc-wrap">
+            <div class="osc-label" id="osc-label-0">V1 ◯ ---</div>
+            <canvas id="scope-0" class="scope-canvas" width="230" height="58"></canvas>
+          </div>
+          <div class="osc-wrap">
+            <div class="osc-label" id="osc-label-1">V2 ◯ ---</div>
+            <canvas id="scope-1" class="scope-canvas" width="230" height="58"></canvas>
+          </div>
+          <div class="osc-wrap">
+            <div class="osc-label" id="osc-label-2">V3 ◯ ---</div>
+            <canvas id="scope-2" class="scope-canvas" width="230" height="58"></canvas>
+          </div>
+        </div>
+
+        <div class="panel-label" style="margin-top:10px">★ SID STATUS ★</div>
+        <div id="voice-meters">
+          <div class="vm-row" id="vm-0">
+            <span class="vm-name">V1</span>
+            <span class="vm-note" id="vm-note-0">---</span>
+            <span class="vm-wave" id="vm-wave-0">SAW</span>
+            <span class="vm-gate" id="vm-gate-0">◯</span>
+            <span class="vm-phase" id="vm-phase-0">·</span>
+            <div class="vm-peak-wrap"><div class="vm-peak-fill" id="vm-peak-0" style="width:0%"></div></div>
+          </div>
+          <div class="vm-row" id="vm-1">
+            <span class="vm-name">V2</span>
+            <span class="vm-note" id="vm-note-1">---</span>
+            <span class="vm-wave" id="vm-wave-1">PLS</span>
+            <span class="vm-gate" id="vm-gate-1">◯</span>
+            <span class="vm-phase" id="vm-phase-1">·</span>
+            <div class="vm-peak-wrap"><div class="vm-peak-fill" id="vm-peak-1" style="width:0%"></div></div>
+          </div>
+          <div class="vm-row" id="vm-2">
+            <span class="vm-name">V3</span>
+            <span class="vm-note" id="vm-note-2">---</span>
+            <span class="vm-wave" id="vm-wave-2">TRI</span>
+            <span class="vm-gate" id="vm-gate-2">◯</span>
+            <span class="vm-phase" id="vm-phase-2">·</span>
+            <div class="vm-peak-wrap"><div class="vm-peak-fill" id="vm-peak-2" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="panel-label" style="margin-top:10px">★ FILTER ★</div>
+        <div id="filter-display">
+          <div class="filter-row">
+            <span class="filter-lbl">MODE</span>
+            <span id="filter-mode-val">LPF</span>
+          </div>
+          <div class="filter-row">
+            <span class="filter-lbl">CUTOFF</span>
+            <div class="fill-track"><div class="fill-bar" id="filter-cutoff-bar" style="width:23%"></div></div>
+            <span class="fill-val" id="filter-cutoff-val">480</span>
+          </div>
+          <div class="filter-row">
+            <span class="filter-lbl">RESON.</span>
+            <div class="fill-track"><div class="fill-bar" id="filter-res-bar" style="width:66%"></div></div>
+            <span class="fill-val" id="filter-res-val">10</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Tracker -->
+      <div id="tracker-panel" class="panel">
+        <div class="panel-label">★ TRACKER ★</div>
+        <div id="tracker-meta">
+          ORD:<span id="trk-order">00</span>
+          PAT:<span id="trk-pat">00</span>
+          ROW:<span id="trk-row">00</span>
+        </div>
+        <div id="tracker-container">
+          <div id="tracker-col-headers">
+            <span class="trk-rn">##</span>
+            <span class="trk-th">─── TRACK 1 ───</span>
+            <span class="trk-th">─── TRACK 2 ───</span>
+            <span class="trk-th">─── TRACK 3 ───</span>
+          </div>
+          <div id="tracker-rows"></div>
+        </div>
+      </div>
+
+    </div><!-- /main-layout -->
+  </div><!-- /app -->
+
+  <!-- SID engine from Agent A — UI still renders if missing -->
+  <script src="../lib/sid/index.js" onerror="window._sidLoadFailed=true;console.warn('[sidgen] SID engine not found')"></script>
+  <script src="app.js"></script>
+</body>
+</html>
