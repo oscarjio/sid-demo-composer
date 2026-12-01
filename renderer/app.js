@@ -503,8 +503,11 @@ elBtnGen.addEventListener('click', async () => {
 
   isGenerating = true;
   stopPlayback();
-  setStatus('busy', 'GENERERAR…');
+  setStatus('busy', 'KOMPONERAR… 0 S');
   updateButtonStates();
+  const unsubProgress = window.sidgen.onComposeProgress
+    ? window.sidgen.onComposeProgress((msg) => setStatus('busy', String(msg).toUpperCase()))
+    : null;
 
   try {
     const song = await window.sidgen.compose({ prompt, style: currentStyle, tempoBpm });
@@ -527,6 +530,7 @@ elBtnGen.addEventListener('click', async () => {
   } catch (err) {
     setStatus('error', 'FEL: ' + String(err.message || err).substring(0,30));
   } finally {
+    if (typeof unsubProgress === 'function') unsubProgress();
     isGenerating = false;
     updateButtonStates();
   }

@@ -69,9 +69,17 @@ ipcMain.handle('sidgen:getDemoSong', async () => {
   }
 });
 
-ipcMain.handle('sidgen:compose', async (_event, { prompt, style, tempoBpm } = {}) => {
+ipcMain.handle('sidgen:compose', async (event, { prompt, style, tempoBpm, model } = {}) => {
   try {
-    const song = await composeSong({ prompt, style, tempoBpm });
+    const song = await composeSong({
+      prompt,
+      style,
+      tempoBpm,
+      model,
+      onProgress: (msg) => {
+        try { event.sender.send('sidgen:compose-progress', msg); } catch (_) {}
+      }
+    });
     return song;
   } catch (err) {
     return { error: err.message };

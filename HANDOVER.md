@@ -50,3 +50,17 @@ node scripts/smoke-test.js --generate
 - Tighten the 6502 player so VICE playback is musically identical to the in-app synth.
 - Optional electron-builder portable `.exe`.
 - AudioWorklet instead of ScriptProcessorNode.
+
+## Generation (updated)
+
+Claude is asked for a compact text format (SIDCOMPACT, ~2 KB) instead of a 15–40 KB JSON song. `lib/compact-song.js` expands it to the internal JSON and validates it.
+
+The app calls `claude -p --model haiku --output-format text --tools ""` with the prompt on stdin. Timeout is 3 minutes; on timeout or parse error it retries once with a shorter request on Haiku. Status in the UI: "Komponerar… x s".
+
+Measured wall times for `npm run smoke -- --generate` (Europe/Stockholm):
+- haiku + triad-intro: 86.2 s, "Neon Crack", loop 3.84 s
+- haiku + fairlight-crack: 93.5 s, "CrackSurge", loop 7.68 s
+- sonnet + triad-intro (earlier): timed out at 180 s
+
+Use `--model sonnet` or `--style fairlight-crack` to try others:
+`node scripts/smoke-test.js --generate --style triad-intro --model haiku --wav generated.wav`

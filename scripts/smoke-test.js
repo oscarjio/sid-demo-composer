@@ -17,6 +17,15 @@ const fs = require('fs');
 
 const ROOT = path.join(__dirname, '..');
 
+function argValue(name, fallback) {
+  const eq = process.argv.find((a) => a.startsWith(name + '='));
+  if (eq) return eq.slice(name.length + 1);
+  const i = process.argv.indexOf(name);
+  if (i !== -1 && process.argv[i + 1] && !process.argv[i + 1].startsWith('-')) return process.argv[i + 1];
+  return fallback;
+}
+
+
 let passed = 0;
 let failed = 0;
 
@@ -37,6 +46,9 @@ function assert(condition, msg) {
 
 async function main() {
   const doGenerate = process.argv.includes('--generate');
+  const genStyle = argValue('--style', 'triad-intro');
+  const genModel = argValue('--model', 'sonnet');
+  const genWav = argValue('--wav', path.join(ROOT, 'generated.wav'));
 
   console.log('=== SID Demo Composer smoke test ===\n');
 
@@ -156,16 +168,22 @@ async function main() {
     try {
       const { composeSong } = require(path.join(ROOT, 'main', 'compose'));
       const generated = await composeSong({
-        prompt: 'kort original crack-intro, 136 bpm, punchig bas och snabba arpeggion',
-        style: 'triad-intro',
-        tempoBpm: 136
+        prompt: 'kort original crack-intro, punchig bas och snabba arpeggion',
+        style: genStyle,
+        tempoBpm: 136,
+        model: genModel
       });
       const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
       const { ok: genOk, errors: genErrors } = schema.validate(generated);
       assert(genOk, `Generated song validates (${elapsed}s, errors: ${genErrors.join(', ') || 'none'})`);
+      const { songDurationSec } = require(path.join(ROOT, 'lib', 'compact-song'));
+      const dur = songDurationSec(generated);
       const genPath = path.join(ROOT, 'sample-generated.json');
       fs.writeFileSync(genPath, JSON.stringify(generated, null, 2));
-      pass(`Wrote ${genPath} (title: "${generated.title}", elapsed: ${elapsed}s)`);
+      pass(`Wrote ${genPath} (title: "${generated.title}", style: ${generated.style}, model: ${genModel}, wall: ${elapsed}s, loop: ${dur.toFixed(2)}s)`);
+      const longWav = SidEngine.renderWav(generated, 25, 44100);
+      fs.writeFileSync(genWav, longWav);
+      pass(`Wrote ${genWav} (25s render, ${longWav.length} bytes)`);
     } catch (e) {
       fail(`Generation failed: ${e.message}`);
     }
