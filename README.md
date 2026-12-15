@@ -2,6 +2,8 @@
 
 A Windows desktop app (Electron) that composes original Commodore 64 SID tunes with Claude and plays them right away through a SID-style software synth, with a C64 crack-intro look: raster bars, sine scroller, oscilloscopes and a tracker view.
 
+![SID Demo Composer playing a song from the library](docs/screenshots/01-player.png)
+
 ## Features
 
 - **Generate** an original tune from a prompt and a style preset (Triad intro, Fairlight crack-intro, CORE demo, Hubbard, Galway, Hülsbeck, Demoscene).
@@ -10,9 +12,19 @@ A Windows desktop app (Electron) that composes original Commodore 64 SID tunes w
 - **Library**: save songs under a name of your own or a suggested one (Claude's own title, a 🎲 random demoscene name or one of several suggestions). Saved songs are listed in the app; click to play, rename or delete. Songs are stored as JSON files in `songs/`.
 - **Export** to `.sid` (PSID, plays in VICE/sidplayfp, up to about 40 s fits in C64 memory) or WAV (full song length).
 
+## Screenshots
+
+Generating a tune: the AKTIVITET panel shows each step Claude takes, and LIVE shows the text as it streams in.
+
+![Generating a new tune with the live activity view](docs/screenshots/02-generating.png)
+
+Saving to the library: Claude's own title is suggested, with random demoscene-style names below.
+
+![Save dialog with name suggestions](docs/screenshots/04-save-dialog.png)
+
 ## Requirements
 
-- Windows, Node.js and npm for the first `npm install`.
+- Windows, Node.js and npm for the first `npm install`. The pixel font is bundled, so the app runs offline.
 - [Claude Code](https://docs.claude.com/en/docs/claude-code) installed (`%USERPROFILE%\.local\bin\claude.exe` or on `PATH`) and logged in. Only needed to generate; playback works without it.
 
 ## Install and run
@@ -46,6 +58,8 @@ scripts/    smoke test and shortcut creation
 ## Notes
 
 The synth is a SID-style software synth (waveforms, ADSR, PWM, noise, filter) driven by a 50 Hz tracker, not a cycle-accurate reSID. Exported `.sid` files replay dumped SID registers with a small 6502 routine.
+
+The Press Start 2P font in `renderer/fonts` is under the SIL Open Font License 1.1.
 
 `vendor/jsSID.js` is jsSID 0.9.1 by Mihaly Horvath (Hermit), WTFPL, kept for reference and not used at runtime.
 

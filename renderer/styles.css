@@ -3,6 +3,15 @@
    C64 crack-intro / demo aesthetic
    ══════════════════════════════════════════════════════════════════════ */
 
+/* Press Start 2P (SIL OFL 1.1, see fonts/OFL-PressStart2P.txt), bundled so the app works offline */
+@font-face {
+  font-family: 'Press Start 2P';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/press-start-2p-latin-400-normal.woff2') format('woff2');
+}
+
 :root {
   --c64-bg:    #0010a0;
   --c64-mid:   #4488ff;
@@ -16,7 +25,8 @@
   --c64-yellow:#ffdd44;
   --c64-purple:#aa44ff;
 
-  --font: 'Press Start 2P', 'Courier New', Courier, monospace;
+  /* Symbol fonts first in the fallback so ★ ✎ ✕ ■ ▶ render where the pixel font has no glyph */
+  --font: 'Press Start 2P', 'Segoe UI Symbol', 'DejaVu Sans', 'Courier New', Courier, monospace;
 }
 
 /* ── Reset / base ───────────────────────────────────────────────────── */
@@ -553,9 +563,10 @@ select, button, input, textarea { font-family: var(--font); }
   font-family: var(--font);
   font-size: 7px;
   background: transparent;
-  border: 1px solid var(--c64-dark);
-  color: var(--c64-mid);
-  padding: 3px 4px;
+  border: 1px solid var(--c64-mid);
+  color: var(--c64-light);
+  padding: 3px 5px;
+  font-size: 9px;
   cursor: pointer;
 }
 .lib-btn:hover { color: var(--c64-white); border-color: var(--c64-mid); }
