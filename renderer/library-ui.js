@@ -9,10 +9,14 @@ const elLive      = document.getElementById('live-output');
 const elLiveStats = document.getElementById('live-stats');
 let actStart = Date.now();
 let liveText = '';
+let liveMode = null; // 'thinking' | 'text'
+let thinkChars = 0;
 
 function actReset() {
   actStart = Date.now();
   liveText = '';
+  liveMode = null;
+  thinkChars = 0;
   elActLog.innerHTML = '';
   elLive.textContent = '';
   elLiveStats.textContent = '';
@@ -32,7 +36,23 @@ function actLog(kind, text) {
   elActLog.scrollTop = elActLog.scrollHeight;
 }
 
+function actThinking(chunk) {
+  if (liveMode !== 'thinking') {
+    liveMode = 'thinking';
+    liveText += (liveText ? '\n\n' : '') + '[ TÄNKER ]\n';
+  }
+  thinkChars += chunk.length;
+  liveText += chunk;
+  elLive.textContent = liveText.length > 20000 ? liveText.slice(-20000) : liveText;
+  elLive.scrollTop = elLive.scrollHeight;
+  elLiveStats.textContent = '· tänker, ' + thinkChars + ' tecken';
+}
+
 function actText(chunk) {
+  if (liveMode !== 'text') {
+    liveMode = 'text';
+    if (liveText) liveText += '\n\n[ LÅTEN ]\n';
+  }
   liveText += chunk;
   elLive.textContent = liveText.length > 20000 ? liveText.slice(-20000) : liveText;
   elLive.scrollTop = elLive.scrollHeight;

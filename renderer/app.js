@@ -540,6 +540,7 @@ elBtnGen.addEventListener('click', async () => {
     ? window.sidgen.onComposeActivity((a) => {
         if (!a) return;
         if (a.kind === 'text') { if (typeof actText === 'function') actText(a.text); }
+        else if (a.kind === 'thinking') { if (typeof actThinking === 'function') actThinking(a.text); }
         else if (typeof actLog === 'function') actLog(a.kind, a.text);
       })
     : null;

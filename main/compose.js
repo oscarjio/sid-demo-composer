@@ -219,6 +219,9 @@ function runClaude(prompt, { model = DEFAULT_MODEL, timeoutMs = TIMEOUT_MS, onPr
       } else if (ev.type === 'stream_event' && ev.event) {
         const e = ev.event;
         if (e.type === 'content_block_delta' && e.delta && e.delta.type === 'text_delta') addText(e.delta.text);
+        else if (e.type === 'content_block_delta' && e.delta && e.delta.type === 'thinking_delta') {
+          if (onActivity && e.delta.thinking) onActivity({ kind: 'thinking', text: e.delta.thinking });
+        }
         else if (e.type === 'content_block_start' && e.content_block && e.content_block.type === 'tool_use') {
           if (onActivity) onActivity({ kind: 'tool', text: 'Verktyg: ' + e.content_block.name });
         } else if (e.type === 'content_block_start' && e.content_block && e.content_block.type === 'thinking') {
