@@ -1,4 +1,14 @@
-﻿node_modules/
+node_modules/
 *.log
 _tmp_shortcut.ps1
 .DS_Store
+
+# Saved songs are personal, kept locally
+songs/
+
+# Generated test output
+*.wav
+sample.sid
+sample-generated.json
+start-log.txt
+*.bak

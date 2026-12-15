@@ -1,9 +1,9 @@
 # SID Demo Composer — build brief
 
 Build a complete, working Windows desktop app in this directory:
-`C:\Users\OscarNiklasson\sidgen`
+`C:\dev\sidgen`
 
-You are already in that directory. Implement everything below. Do not push to GitHub. Do not add a git remote. Local commits only. Do not install any global npm packages (`npm install` in this project folder is fine). Do not use `python`/`python3` (they are broken Store stubs); Node is available (v24). Claude Code CLI is at `C:\Users\OscarNiklasson\.local\bin\claude.exe` and is logged in.
+You are already in that directory. Implement everything below. Do not push to GitHub. Do not add a git remote. Local commits only. Do not install any global npm packages (`npm install` in this project folder is fine). Do not use `python`/`python3` (they are broken Store stubs); Node is available (v24). Claude Code CLI is at `%USERPROFILE%\.local\bin\claude.exe` and is logged in.
 
 When completely finished, write `BUILD_STATUS.md` in this folder with:
 - first line exactly: `DONE`
@@ -66,7 +66,7 @@ sidgen/
 
 ### Composition (`lib/compose.js`)
 
-Spawn `claude` (resolve via PATH or `C:\Users\OscarNiklasson\.local\bin\claude.exe`) non-interactively:
+Spawn `claude` (resolve via PATH or `%USERPROFILE%\.local\bin\claude.exe`) non-interactively:
 
 ```
 claude -p --output-format text --dangerously-skip-permissions "<composition prompt>"
@@ -230,7 +230,7 @@ Write a clear HANDOVER.md: how it works, how to start, how generation calls `cla
    - Loads demo song, validates JSON
    - Builds a `.sid` and asserts bytes 0–3 are `PSID`
    - Offline-renders at least 2 seconds of WAV from the demo song, asserts file size is plausible and audio is **not silent** (peak or RMS threshold)
-   - Writes `C:\Users\OscarNiklasson\sidgen\sample.wav` (and optionally `sample.sid`)
+   - Writes `C:\dev\sidgen\sample.wav` (and optionally `sample.sid`)
 3. If feasible, launch the app briefly (`electron .`) and confirm the process starts; then quit it (do not leave it running). If a headless launch is awkward on Windows, at least ensure main.js loads and the shortcut is created.
 4. One **real** generation: run compose.js (or a small script) with style `triad-intro` and prompt like `kort original crack-intro, 136 bpm, punchig bas och snabba arpeggion`. Assert returned JSON validates. Save it as `sample-generated.json`. Record how long it took. If generation fails (auth/quota/timeout), document it in BUILD_STATUS.md but still finish the app with the demo song working.
 5. Shortcut exists on the Desktop.

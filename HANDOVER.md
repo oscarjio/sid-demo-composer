@@ -1,14 +1,15 @@
-﻿# SID Demo Composer — handover
+# SID Demo Composer — handover
 
 Windows desktop app (Electron) that composes original C64 SID tunes with Claude and plays them immediately with a SID-style chip emulator.
 
 ## Location
 
-`C:\Users\OscarNiklasson\sidgen`
+`C:\dev\sidgen`
 
 ## How to start
 
-- Double-click **SID Demo Composer** on the Desktop, or in the Start Menu.
+- Double-click **SID Demo Composer** on the Desktop, or in the Start Menu. Both shortcuts point to `C:\dev\sidgen\SID Demo Composer.vbs`.
+- If nothing opens, run `Starta-debug.cmd` and read `start-log.txt`. The launcher clears `ELECTRON_RUN_AS_NODE`, which otherwise makes Electron exit silently.
 - Or run `SID Demo Composer.vbs` in the project folder (no console window).
 - Or, in the project folder: `npm start`
 
@@ -29,7 +30,7 @@ The window title is **SID Demo Composer**.
 ## Useful commands
 
 ```
-cd C:\Users\OscarNiklasson\sidgen
+cd C:\dev\sidgen
 npm start
 npm run smoke
 npm run shortcut
@@ -43,7 +44,7 @@ node scripts/smoke-test.js --generate
 - Composition needs a working Claude login and can take several minutes.
 - The bundled player is a SID-style software synth + 50 Hz tracker (waveforms, ADSR, PWM, noise, filter), not a cycle-accurate reSID. Exported `.sid` files use a small 6502 play routine that replays dumped SID registers (PSID header is valid).
 - ScriptProcessorNode is used for audio (fine in Electron).
-- Do not `git push` unless Oscar asks. This repo is local only.
+- GitHub: https://github.com/oscarjio/sid-demo-composer (public). Saved songs (`songs/`) and generated WAV/SID files are not committed.
 
 ## Next steps
 
@@ -64,3 +65,10 @@ Measured wall times for `npm run smoke -- --generate` (Europe/Stockholm):
 
 Use `--model sonnet` or `--style fairlight-crack` to try others:
 `node scripts/smoke-test.js --generate --style triad-intro --model haiku --wav generated.wav`
+
+## Library, length and activity view (Dec 2026)
+
+- **Spara i bibliotek** saves the current song as `songs/<id>.json`. The name defaults to Claude's title; the 🎲 button and the chips give demoscene-style names (`renderer/names.js`). The BIBLIOTEK panel lists saved songs: click to play, ✎ rename, ✕ delete (click twice).
+- **LÄNGD S** sets the minimum song length (30–600 s, default 60, remembered). `lib/arrange.js` turns Claude's patterns into a full arrangement: intro without lead, the original sequence, key changes (+5, +2, +7), breakdowns with only bass and drums or without bass. The loop restarts after the intro.
+- The AKTIVITET panel shows the generation live: model, each SIDCOMPACT line as a step (title, instruments, patterns, order), the raw streamed text, then parse, validation, arrangement, time, tokens and cost. Claude is run with `--output-format stream-json --verbose --include-partial-messages`; older CLIs fall back to plain text. **Avbryt** kills the running `claude` process.
+- WAV export renders the whole song (max 10 min). `.sid` export holds as much as fits in C64 memory, about 40 s.

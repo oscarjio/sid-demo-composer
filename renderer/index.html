@@ -50,14 +50,18 @@
         <div class="field-group field-row">
           <label class="field-label" for="tempo-input">BPM</label>
           <input type="number" id="tempo-input" min="80" max="200" value="136">
+          <label class="field-label" for="length-input">LÄNGD S</label>
+          <input type="number" id="length-input" min="30" max="600" step="15" value="60" title="Minsta låtlängd i sekunder">
         </div>
 
         <div id="action-buttons">
           <button id="btn-generate" class="btn btn-generate">▶ GENERERA</button>
+          <button id="btn-cancel" class="btn btn-stop hidden">■ AVBRYT</button>
           <div class="btn-row">
             <button id="btn-play"  class="btn btn-play">SPELA</button>
             <button id="btn-stop"  class="btn btn-stop">STOPPA</button>
           </div>
+          <button id="btn-save" class="btn btn-save">★ SPARA I BIBLIOTEK</button>
           <div class="btn-row">
             <button id="btn-export-sid" class="btn btn-export">EXP .SID</button>
             <button id="btn-export-wav" class="btn btn-export">EXP WAV</button>
@@ -160,11 +164,45 @@
         </div>
       </div>
 
+      <!-- FAR RIGHT: Library + Activity -->
+      <div id="side-column">
+        <div id="library-panel" class="panel">
+          <div class="panel-label">★ BIBLIOTEK ★</div>
+          <div id="library-list"></div>
+          <button id="btn-open-folder" class="btn btn-small">ÖPPNA MAPP</button>
+        </div>
+        <div id="activity-panel" class="panel">
+          <div class="panel-label">★ AKTIVITET ★</div>
+          <div id="activity-log"></div>
+          <div class="field-label" id="live-label">LIVE FRÅN CLAUDE <span id="live-stats"></span></div>
+          <pre id="live-output"></pre>
+        </div>
+      </div>
+
     </div><!-- /main-layout -->
+
+    <!-- Save / rename dialog -->
+    <div id="name-dialog" class="hidden">
+      <div id="name-dialog-box" class="panel">
+        <div class="panel-label" id="name-dialog-title">★ SPARA LÅT ★</div>
+        <label class="field-label" for="name-input">NAMN</label>
+        <div class="name-row">
+          <input type="text" id="name-input" maxlength="60" spellcheck="false">
+          <button id="btn-dice" class="btn btn-small" title="Slumpa ett namn">🎲</button>
+        </div>
+        <div id="name-suggestions"></div>
+        <div class="btn-row">
+          <button id="btn-name-ok" class="btn btn-play">SPARA</button>
+          <button id="btn-name-cancel" class="btn btn-stop">AVBRYT</button>
+        </div>
+      </div>
+    </div>
   </div><!-- /app -->
 
   <!-- SID engine from Agent A — UI still renders if missing -->
   <script src="../lib/sid/index.js" onerror="window._sidLoadFailed=true;console.warn('[sidgen] SID engine not found')"></script>
+  <script src="names.js"></script>
   <script src="app.js"></script>
+  <script src="library-ui.js"></script>
 </body>
 </html>

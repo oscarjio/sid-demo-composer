@@ -1,4 +1,4 @@
-﻿Continue the SID Demo Composer project in C:\Users\OscarNiklasson\sidgen. package.json already exists. Read BRIEF.md for the song JSON schema. Do NOT implement the whole app.
+﻿Continue the SID Demo Composer project in C:\dev\sidgen. package.json already exists. Read BRIEF.md for the song JSON schema. Do NOT implement the whole app.
 
 TASK 2 ONLY — stop when done. Write files one at a time with the Write tool. Keep replies short. Stay well under 32000 output tokens.
 

@@ -16,10 +16,10 @@ SID Demo Composer is usable on JobbdatorON.
 - No portable electron-builder .exe yet (shortcut to local Electron is enough).
 
 ## Paths
-- Project: C:\Users\OscarNiklasson\sidgen
+- Project: C:\dev\sidgen
 - Shortcut: Desktop "SID Demo Composer.lnk" (OneDrive Skrivbordet) and Start Menu
-- Sample WAV: C:\Users\OscarNiklasson\sidgen\sample.wav
-- Sample SID: C:\Users\OscarNiklasson\sidgen\sample.sid
+- Sample WAV: C:\dev\sidgen\sample.wav
+- Sample SID: C:\dev\sidgen\sample.sid
 
 ## How to start
 Double-click the Desktop shortcut, or run "SID Demo Composer.vbs", or `npm start` in the project folder.

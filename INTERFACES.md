@@ -152,7 +152,7 @@ window.sidgen.exportWav(song) -> Promise<{ ok, path? }>
 composeSong({ prompt, style, tempoBpm }) -> Promise<song>
 ```
 
-- Spawn `claude` (`C:\Users\OscarNiklasson\.local\bin\claude.exe` or PATH) as:
+- Spawn `claude` (`%USERPROFILE%\.local\bin\claude.exe` or PATH) as:
   `claude -p --output-format text --dangerously-skip-permissions "<prompt>"`
 - Timeout at least 4 minutes
 - Composition prompt MUST include `styleGuide(style)` from song-schema, demand a single JSON object (strip markdown fences), demand an **original** tune (no rips / known SID melodies), the exact schema, 3-voice demo writing, tempo 120–150 unless the user overrides, and the style’s tricks (50Hz arps, punchy bass, filter sweeps, PWM, hard-restart drums, etc.)
@@ -169,7 +169,7 @@ Must:
 
 1. `require` demo song, `validate` (ok), `repair`
 2. `SidEngine.buildPsid(demo)` — bytes 0–3 are `PSID`; write `sample.sid` in the project root
-3. `SidEngine.renderWav(demo, 2)` — write `C:\Users\OscarNiklasson\sidgen\sample.wav`; assert size plausible and **not silent** (peak absolute sample > 0.01 or RMS > 0.001)
+3. `SidEngine.renderWav(demo, 2)` — write `C:\dev\sidgen\sample.wav`; assert size plausible and **not silent** (peak absolute sample > 0.01 or RMS > 0.001)
 4. Exit 1 on failure, 0 on success, print a short report
 
 Optional: a `--generate` flag that calls `composeSong` with a short Triad prompt and writes `sample-generated.json`.

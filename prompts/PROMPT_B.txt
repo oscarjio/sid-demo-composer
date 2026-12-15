@@ -1,4 +1,4 @@
-You are Agent B for SID Demo Composer at C:\Users\OscarNiklasson\sidgen.
+You are Agent B for SID Demo Composer at C:\dev\sidgen.
 
 Read INTERFACES.md and BRIEF.md. Implement ONLY the renderer UI.
 

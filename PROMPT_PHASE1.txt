@@ -1,4 +1,4 @@
-﻿Read C:\Users\OscarNiklasson\sidgen\BRIEF.md for context only. Do NOT implement the whole app in this turn.
+﻿Read C:\dev\sidgen\BRIEF.md for context only. Do NOT implement the whole app in this turn.
 
 TASK 1 ONLY — stop when this is done. Do not start later tasks. Keep your reply short. Write files with the Write tool, one at a time.
 

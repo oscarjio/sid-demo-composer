@@ -1,4 +1,4 @@
-You are Agent C for SID Demo Composer at C:\Users\OscarNiklasson\sidgen.
+You are Agent C for SID Demo Composer at C:\dev\sidgen.
 
 Read INTERFACES.md and BRIEF.md. Implement ONLY the Electron shell, composer, and scripts.
 
@@ -11,7 +11,7 @@ Deliver everything in INTERFACES.md section "Agent C":
 - main/preload.js — window.sidgen compose/getDemoSong/exportSid/exportWav
 - main/compose.js — composeSong({prompt,style,tempoBpm}) spawning claude.exe -p as specified, validate/repair/retry once, styleGuide() in the prompt, original tunes only
 - scripts/create-shortcut.js — Desktop shortcut "SID Demo Composer.lnk" + launcher cmd/vbs without a console window
-- scripts/smoke-test.js — full smoke test as specified (PSID magic, non-silent sample.wav at C:\Users\OscarNiklasson\sidgen\sample.wav)
+- scripts/smoke-test.js — full smoke test as specified (PSID magic, non-silent sample.wav at C:\dev\sidgen\sample.wav)
 
 package.json "main" must be "main/main.js". Electron 33 is already listed. npm install in the project is OK.
 

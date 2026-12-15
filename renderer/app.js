@@ -17,6 +17,8 @@ let session       = null;
 let currentStyle  = 'triad-intro';
 let isPlaying     = false;
 let isGenerating  = false;
+let lastPrompt    = '';
+let currentSongId = null;   // id in the library, null = unsaved
 
 // Audio
 let audioCtx      = null;
@@ -39,12 +41,21 @@ const scopeCtxs     = scopeCanvases.map(c => c.getContext('2d'));
 
 const elPrompt      = document.getElementById('prompt-input');
 const elTempo       = document.getElementById('tempo-input');
+const elLength      = document.getElementById('length-input');
+try { const v = localStorage.getItem('sidgen.lengthSec'); if (v && elLength) elLength.value = v; } catch (_) {}
+if (elLength) elLength.addEventListener('change', () => {
+  const v = Math.min(600, Math.max(30, parseInt(elLength.value, 10) || 60));
+  elLength.value = v;
+  try { localStorage.setItem('sidgen.lengthSec', String(v)); } catch (_) {}
+});
 const elStyleBtns   = document.querySelectorAll('.style-btn');
 const elBtnGen      = document.getElementById('btn-generate');
 const elBtnPlay     = document.getElementById('btn-play');
 const elBtnStop     = document.getElementById('btn-stop');
 const elBtnSid      = document.getElementById('btn-export-sid');
 const elBtnWav      = document.getElementById('btn-export-wav');
+const elBtnSave     = document.getElementById('btn-save');
+const elBtnCancel   = document.getElementById('btn-cancel');
 const elStatusDot   = document.getElementById('status-dot');
 const elStatusText  = document.getElementById('status-text');
 const elSongTitle   = document.getElementById('song-title-disp');
@@ -67,11 +78,21 @@ function setStatus(state, msg) {
   elStatusText.textContent = msg.toUpperCase();
 }
 
+function fmtSongLength(song) {
+  let rows = 0;
+  for (const id of (song.order || [])) {
+    const p = (song.patterns || []).find((x) => x.id === id);
+    rows += (p && p.rows) || 32;
+  }
+  const sec = Math.round(rows * (song.speed || 2) / 50);
+  return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+}
+
 function updateSongInfo(song) {
   if (!song) return;
   elSongTitle.textContent = (song.title || '???').toUpperCase();
   elSongStyle.textContent = (song.style || '').toUpperCase();
-  elSongBpm.textContent   = `${song.tempoBpm || 136} BPM`;
+  elSongBpm.textContent   = `${song.tempoBpm || 136} BPM · ${fmtSongLength(song)}`;
   updateScrollerText(song);
 }
 
@@ -90,6 +111,9 @@ function updateButtonStates() {
   elBtnGen.disabled   = !IPC_OK || isGenerating;
   elBtnSid.disabled   = !IPC_OK || !currentSong   || isGenerating;
   elBtnWav.disabled   = !IPC_OK || !currentSong   || isGenerating;
+  if (elBtnSave)   elBtnSave.disabled = !IPC_OK || !currentSong || isGenerating;
+  if (elBtnCancel) elBtnCancel.classList.toggle('hidden', !isGenerating);
+  if (elBtnGen)    elBtnGen.classList.toggle('hidden', isGenerating);
 }
 
 // ── Raster bars ───────────────────────────────────────────────────────────────
@@ -457,7 +481,8 @@ function animLoop(ts) {
 
     // Keep tempo display in sync
     if (state.tempoBpm) {
-      elSongBpm.textContent = `${state.tempoBpm} BPM`;
+      const t = `${state.tempoBpm} BPM · ${fmtSongLength(currentSong)}`;
+      if (elSongBpm.textContent !== t) elSongBpm.textContent = t;
     }
   }
 }
@@ -500,6 +525,7 @@ elBtnGen.addEventListener('click', async () => {
 
   const prompt   = elPrompt.value.trim() || `${currentStyle} original tune`;
   const tempoBpm = parseInt(elTempo.value, 10) || 136;
+  const lengthSec = Math.min(600, Math.max(30, parseInt(elLength && elLength.value, 10) || 60));
 
   isGenerating = true;
   stopPlayback();
@@ -508,11 +534,24 @@ elBtnGen.addEventListener('click', async () => {
   const unsubProgress = window.sidgen.onComposeProgress
     ? window.sidgen.onComposeProgress((msg) => setStatus('busy', String(msg).toUpperCase()))
     : null;
+  if (typeof actReset === 'function') actReset();
+  if (typeof actLog === 'function') actLog('info', 'Ny låt: ' + currentStyle + ', ' + tempoBpm + ' BPM, minst ' + lengthSec + ' s. "' + prompt + '"');
+  const unsubActivity = window.sidgen.onComposeActivity
+    ? window.sidgen.onComposeActivity((a) => {
+        if (!a) return;
+        if (a.kind === 'text') { if (typeof actText === 'function') actText(a.text); }
+        else if (typeof actLog === 'function') actLog(a.kind, a.text);
+      })
+    : null;
 
   try {
-    const song = await window.sidgen.compose({ prompt, style: currentStyle, tempoBpm });
+    const song = await window.sidgen.compose({ prompt, style: currentStyle, tempoBpm, lengthSec });
     if (song && song.title) {
       currentSong = song;
+      currentSongId = null;
+      lastPrompt = prompt;
+      if (typeof actLog === 'function') actLog('done', '"' + song.title + '" klar. Spelar upp. Tryck SPARA för att behålla den.');
+      if (typeof renderLibrary === 'function') renderLibrary();
       if (SID_OK) {
         createSession(song);
         // Build tracker for first pattern
@@ -524,17 +563,45 @@ elBtnGen.addEventListener('click', async () => {
       setStatus('idle', 'KLAR');
       // Auto-play after successful generation
       startPlayback();
+    } else if (song && song.cancelled) {
+      setStatus('idle', 'AVBRUTEN');
+      if (typeof actLog === 'function') actLog('warn', 'Avbruten.');
     } else {
       setStatus('error', song && song.error ? 'FEL: ' + song.error.substring(0,30) : 'GENERATION MISSLYCKADES');
+      if (typeof actLog === 'function') actLog('error', song && song.error ? song.error : 'Generering misslyckades');
     }
   } catch (err) {
     setStatus('error', 'FEL: ' + String(err.message || err).substring(0,30));
+    if (typeof actLog === 'function') actLog('error', String(err.message || err));
   } finally {
     if (typeof unsubProgress === 'function') unsubProgress();
+    if (typeof unsubActivity === 'function') unsubActivity();
     isGenerating = false;
     updateButtonStates();
   }
 });
+
+// Cancel generation
+if (elBtnCancel) {
+  elBtnCancel.addEventListener('click', async () => {
+    if (!isGenerating || !window.sidgen.cancelCompose) return;
+    setStatus('busy', 'AVBRYTER…');
+    try { await window.sidgen.cancelCompose(); } catch (_) {}
+  });
+}
+
+// Load a song object into the player (used by the library)
+function loadSongIntoPlayer(song) {
+  stopPlayback();
+  currentSong = song;
+  if (SID_OK) createSession(song);
+  updateSongInfo(song);
+  elTempo.value = song.tempoBpm || 136;
+  const firstPatId = song.order && song.order[0] != null ? song.order[0] : 0;
+  buildTrackerRows(firstPatId);
+  elTrkPat.textContent = String(firstPatId).padStart(2,'0');
+  updateButtonStates();
+}
 
 // Export .sid
 elBtnSid.addEventListener('click', async () => {

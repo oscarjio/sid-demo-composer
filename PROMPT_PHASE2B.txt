@@ -1,4 +1,4 @@
-﻿Continue in C:\Users\OscarNiklasson\sidgen. Folders lib/ and scripts/ already exist. smoke-test.js and create-shortcut.js already exist as placeholders. package.json already exists.
+﻿Continue in C:\dev\sidgen. Folders lib/ and scripts/ already exist. smoke-test.js and create-shortcut.js already exist as placeholders. package.json already exists.
 
 Write TWO files, both of them, before you stop:
 1) lib/song-schema.js — JSON schema matching BRIEF.md (title, author, style, tempoBpm, speed, restart, filter, instruments with waveform/ad/sr/pulseWidth/pwm/vibrato/hardRestart/filter/arpeggio, patterns with id/rows/tracks of {note,ins,cmd}, order). Export functions validate(song) and repair(song). validate returns {ok, errors}. repair fills missing fields, clamps ADSR 0-255, ensures 3 tracks, non-empty patterns.
