@@ -504,6 +504,8 @@ select, button, input, textarea { font-family: var(--font); }
 }
 .btn-small:hover:not(:disabled) { background: var(--c64-dark); color: var(--c64-white); }
 .hidden { display: none !important; }
+.check-row { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.check-row input { accent-color: var(--c64-mid); margin: 0; }
 
 /* ── FAR RIGHT: library + activity ──────────────────────────────────── */
 #side-column {

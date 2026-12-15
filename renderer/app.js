@@ -42,6 +42,11 @@ const scopeCtxs     = scopeCanvases.map(c => c.getContext('2d'));
 const elPrompt      = document.getElementById('prompt-input');
 const elTempo       = document.getElementById('tempo-input');
 const elLength      = document.getElementById('length-input');
+const elThinking    = document.getElementById('thinking-input');
+try { if (elThinking && localStorage.getItem('sidgen.thinking') === '1') elThinking.checked = true; } catch (_) {}
+if (elThinking) elThinking.addEventListener('change', () => {
+  try { localStorage.setItem('sidgen.thinking', elThinking.checked ? '1' : '0'); } catch (_) {}
+});
 try { const v = localStorage.getItem('sidgen.lengthSec'); if (v && elLength) elLength.value = v; } catch (_) {}
 if (elLength) elLength.addEventListener('change', () => {
   const v = Math.min(600, Math.max(30, parseInt(elLength.value, 10) || 60));
@@ -546,7 +551,8 @@ elBtnGen.addEventListener('click', async () => {
     : null;
 
   try {
-    const song = await window.sidgen.compose({ prompt, style: currentStyle, tempoBpm, lengthSec });
+    const thinking = !!(elThinking && elThinking.checked);
+    const song = await window.sidgen.compose({ prompt, style: currentStyle, tempoBpm, lengthSec, thinking });
     if (song && song.title) {
       currentSong = song;
       currentSongId = null;

@@ -9,7 +9,8 @@ const { tryParse, songDurationSec } = require('../lib/compact-song');
 const { arrange } = require('../lib/arrange');
 
 const CLAUDE_PATH = path.join(os.homedir(), '.local', 'bin', process.platform === 'win32' ? 'claude.exe' : 'claude');
-const TIMEOUT_MS = 3 * 60 * 1000; // 3 minutes
+const TIMEOUT_MS = 3 * 60 * 1000; // 3 minutes without thinking
+const TIMEOUT_THINKING_MS = 6 * 60 * 1000; // thinking alone can take 2-3 minutes
 const DEFAULT_MODEL = 'haiku';
 
 function findClaude() {
@@ -158,10 +159,12 @@ function cancelledError() {
   return Object.assign(new Error('Avbruten'), { cancelled: true });
 }
 
-function runClaude(prompt, { model = DEFAULT_MODEL, timeoutMs = TIMEOUT_MS, onProgress, onActivity, stream = true } = {}) {
+function runClaude(prompt, { model = DEFAULT_MODEL, timeoutMs = TIMEOUT_MS, onProgress, onActivity, stream = true, thinking = false, useSettings = true } = {}) {
   return new Promise((resolve, reject) => {
     const claudeExe = findClaude();
     const args = ['-p', '--model', model, '--tools', ''];
+    // Thinking makes Claude reason for minutes before writing; off unless asked for.
+    if (useSettings) args.push('--settings', JSON.stringify({ alwaysThinkingEnabled: !!thinking }));
     if (stream) {
       args.push('--output-format', 'stream-json', '--verbose', '--include-partial-messages');
     } else {
@@ -170,9 +173,11 @@ function runClaude(prompt, { model = DEFAULT_MODEL, timeoutMs = TIMEOUT_MS, onPr
 
     const env = { ...process.env };
     delete env.ELECTRON_RUN_AS_NODE;
+    if (!thinking) env.MAX_THINKING_TOKENS = '0';
+    else delete env.MAX_THINKING_TOKENS;
 
     if (cancelRequested) { reject(cancelledError()); return; }
-    if (onActivity) onActivity({ kind: 'info', text: 'Startar Claude (' + model + ')…' });
+    if (onActivity) onActivity({ kind: 'info', text: 'Startar Claude (' + model + (thinking ? ', med tänkande' : '') + ')…' });
 
     const child = spawn(claudeExe, args, { windowsHide: true, env, stdio: ['pipe', 'pipe', 'pipe'] });
     activeChild = child;
@@ -263,9 +268,9 @@ function runClaude(prompt, { model = DEFAULT_MODEL, timeoutMs = TIMEOUT_MS, onPr
       watcher.flush();
       if (child._sidCancelled) cancelled = true;
       // Older CLI without stream-json support: fall back to plain text mode.
-      if (!cancelled && stream && !sawJson && code !== 0 && /unknown option|include-partial|stream-json|verbose/i.test(stderr)) {
-        if (onActivity) onActivity({ kind: 'info', text: 'Äldre Claude CLI, kör utan livevy…' });
-        runClaude(prompt, { model, timeoutMs, onProgress, onActivity, stream: false }).then(resolve, reject);
+      if (!cancelled && !sawJson && code !== 0 && /unknown option|include-partial|stream-json|verbose|settings/i.test(stderr) && (stream || useSettings)) {
+        if (onActivity) onActivity({ kind: 'info', text: 'Äldre Claude CLI, kör enklare variant…' });
+        runClaude(prompt, { model, timeoutMs, onProgress, onActivity, thinking, stream: false, useSettings: false }).then(resolve, reject);
         return;
       }
       const text = resultText != null ? resultText : (stream && sawJson ? streamedText : stdout);
@@ -315,12 +320,13 @@ async function composeSong({
   tempoBpm,
   model = DEFAULT_MODEL,
   lengthSec = 60,
+  thinking = false,
   onProgress,
   onActivity
 } = {}) {
   const act = (kind, text) => { if (onActivity) onActivity({ kind, text }); };
   cancelRequested = false;
-  const opts = { model, timeoutMs: TIMEOUT_MS, onProgress, onActivity };
+  const opts = { model, timeoutMs: thinking ? TIMEOUT_THINKING_MS : TIMEOUT_MS, onProgress, onActivity, thinking };
   const compositionPrompt = buildPrompt({ prompt, style, tempoBpm, short: false });
 
   let output;
